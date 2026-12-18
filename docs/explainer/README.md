@@ -1,6 +1,6 @@
 # CaSA explainers
 
-Two self-contained, interactive explainers of how a low-bit LLM is computed
+Three self-contained, interactive explainers of how a low-bit LLM is computed
 inside unmodified commodity DRAM, plus the peer-facing companion that carries
 the comparison numbers and the methodology.
 
@@ -20,6 +20,13 @@ the comparison numbers and the methodology.
    drives the coset + selection law, the good/bad-case row tables, and the
    single binary vote-derivation figure. Chip-specific numbers are labelled as
    measured examples on named silicon.
+
+3. **[pcdeni.github.io/CaSA/explainer/vote-history.html](https://pcdeni.github.io/CaSA/explainer/vote-history.html) — *When a DRAM vote remembers the last one*.**
+   The reliability evidence. An interactive two-vote walk shows the resolved-one
+   to near-tie-zero transition and the measured 0→1 error. Separate treatment
+   controls show which rows compact48 and the ten-row diagnostic restore, why all
+   16 rows must be treated as history-bearing, and why the physical mechanism and
+   anchor 1540 remain open. Every count has a companion evidence ledger.
 
 ## MVDRAM: the closest published peer
 
