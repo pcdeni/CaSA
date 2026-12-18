@@ -71,11 +71,21 @@ def main():
     assert census["dominant_transition_rate"] == 113 / 59486767
     assert data["directed_predecessor_experiment"]["with_predecessor_failing_records"] == 36 * 32
     assert data["compact48"]["extra_acts_per_vote"] == 5 and data["compact48"]["extra_dq"] == 0
-    assert data["anchor1540"]["plane5_compatible_positions"] == 321
-    assert data["anchor1540"]["plane6_compatible_positions"] == 323
+    assert data["compact48"]["tile532_baseline_slot1_priming_events"] == 257
+    assert data["compact48"]["tile532_compact48_slot1_priming_events"] == 9
+    assert data["compact48"]["tile532_baseline_post1_history_events_at_bit5868"] == 52
+    assert data["compact48"]["tile532_compact48_post1_history_events_at_bit5868"] == 0
+    assert data["site_specificity"]["dominant_class_error_sites"] == 42
+    assert data["site_specificity"]["same_columns_other_35_anchor_errors"] == 0
+    assert data["site_specificity"]["mirror_prev11_current10_opportunities"] == 0
+    assert data["anchor1540"]["plane5_compatible_positions"] == 245
+    assert data["anchor1540"]["plane6_compatible_positions"] == 295
+    assert data["anchor1540"]["census_physical_byte"] == 245
+    assert not data["anchor1540"]["census_error_is_on_layer2_candidate_column"]
     assert not data["anchor1540"]["raw_failing_vote_capture"]
-    for needle in ("113 / 117", "59,486,767", "291 failures in 800 untreated runs", "9 in 800 compact48 runs",
-                   "321 bit positions at plane 5", "323 at plane 6", "Containment is not qualification"):
+    for needle in ("113 / 117", "59,486,767", "291 failing runs in 800 untreated runs",
+                   "all nine remaining compact48 events", "245 bit positions at plane 5", "295 at plane 6",
+                   "42 bank/anchor/column sites", "The mirror case is untested", "Containment is not qualification"):
         if needle not in text:
             raise AssertionError(f"page is missing scoped claim: {needle}")
     if args.evidence_root:
@@ -99,8 +109,8 @@ def main():
                 for value in node:
                     walk(value)
         walk(data)
-        if checked != 9:
-            raise AssertionError(f"expected 9 source hashes, checked {checked}")
+        if checked != 11:
+            raise AssertionError(f"expected 11 source hashes, checked {checked}")
     with tempfile.TemporaryDirectory(prefix="vote_history_validate_") as tmp:
         script = Path(tmp) / "inline.js"
         script.write_text("".join(page.scripts))
@@ -109,7 +119,7 @@ def main():
         env["VOTE_HISTORY_HTML"] = str(HTML)
         subprocess.run(["node", str(ROOT / "tools/validate_vote_history.js")], check=True, env=env)
     print(f"vote-history: PASS ids={len(page.ids)} links={len(page.links)} "
-          f"manifest=consistent interactive=PASS evidence_hashes={'9' if args.evidence_root else 'not requested'}")
+          f"manifest=consistent interactive=PASS evidence_hashes={'11' if args.evidence_root else 'not requested'}")
 
 
 if __name__ == "__main__":

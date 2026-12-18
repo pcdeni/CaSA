@@ -94,7 +94,9 @@ footer{margin-top:55px;padding-top:17px;border-top:1px solid var(--line);font-si
 <tr><td>Bus-zero the five weight rows + five zero rows</td><td class="num">0 / 32 failing runs</td><td>Restoring those ten zero-voting rows clears this directed case.</td></tr>
 <tr><td>Time- and command-matched writes to unrelated rows</td><td class="num">32 / 32 failing runs; 129,895 flips</td><td>Elapsed time and generic write activity do not explain the clean result.</td></tr>
 </tbody></table></div>
-<p>Before a failing vote, ordinary reads of the staged rows can be completely correct. Thus “the input payload reads correctly” does not prove that the next analog vote has no history. Waiting and a second in-DRAM zero copy did not clear the effect in the measured controls.</p>
+<p><strong>Errors are site-specific, not a uniform background.</strong> The 113 dominant-class errors sit at <strong>42 bank/anchor/column sites</strong>, with 1,217 opportunities at those sites. At those same columns on the other 35 anchors, there are <strong>0 errors in 42,557 opportunities</strong>. At the error sites, a near-tie current vote after any other predecessor has no errors in 2,200 opportunities. Across the whole census, that current case has <strong>0 errors in 112,373,927 opportunities</strong> after a non-1 predecessor.</p>
+<p>In a separate run with the same command sequence, ordinary reads of the staged rows can be completely correct before the failing vote. Thus “the input payload reads correctly” does not prove that the next analog vote has no history. Waiting and a second in-DRAM zero copy did not clear the effect in the measured controls.</p>
+<p><strong>The uniform stress test is a different population.</strong> Its failures sit almost entirely in byte lanes 3/7 and the upper half of the row; production errors sit mainly in lanes 5/6 and the lower half. The full-width stimulus probes a real analog limit, but it cannot qualify production sites or judge their fixes by itself.</p>
 </section>
 
 <section id="rows">
@@ -113,21 +115,24 @@ footer{margin-top:55px;padding-top:17px;border-top:1px solid var(--line);font-si
 
 <section id="containment">
 <h2><span class="n">05 · what works today</span>Containment is not qualification</h2>
-<p>At one difficult site, tile 532, a dedicated baseline/compact48 campaign measured <strong>291 failures in 800 untreated runs</strong> against <strong>9 in 800 compact48 runs</strong>. That is a large improvement — and still nine failures. A separate four-variant campaign left residual failures at both tested sites and did not establish a reliability ranking among variants.</p>
+<p>Tile 532 shows why error classes must not be merged. Its headline is <strong>291 failing runs in 800 untreated runs against 9 in 800 compact48 runs</strong>. But 257 of the 312 baseline error events—and <strong>all nine remaining compact48 events</strong>—are slot-1 priming-related errors, not the post-1 history class. The 52 genuine post-1 history events at bit 5868 went to zero in this campaign. That is evidence for the treatment on that class, not a residual-history rate and not a general cure.</p>
+<p>A separate four-variant campaign left failures at both tested sites and did not establish a reliability ranking among variants. Those failures also need to be read by class rather than treated as one mechanism.</p>
 <p>Two quiet 864-tile censuses passed with compact48. The subsequent <strong>targeted2</strong> composition additionally reserves the two remaining observed bad byte columns. That is the current containment strategy: reduce the history effect, then exclude the measured residual locations. It is not a zero-rate result, a worst-case margin proof, or a full-token guarantee.</p>
 <div class="note warn"><b>Do not confuse this with ordinary retention.</b> Refresh preserves stored charge over time. This investigation concerns a vote’s dependence on earlier activity. Auto-refresh also changes that activity, so history experiments must disable it deliberately or compare matched refresh-on/off controls.</div>
 </section>
 
 <section id="unknown">
 <h2><span class="n">06 · what we do not know</span>“Residual charge” is a hypothesis, not a located mechanism</h2>
-<p>The experiments constrain <em>when</em> the fault happens and <em>which rows</em> a successful treatment touches. They do not observe where the earlier vote’s influence is held. Candidates include:</p>
-<div class="tags"><span>cells</span><span>bitlines</span><span>sense amplifiers</span><span>supply gradients</span><span>coupling</span><span>a combination</span></div>
-<ul><li>Which subset of the ten restored rows is necessary?</li><li>Does compact48 have enough margin under the worst-case full-width pattern, rather than real model payloads?</li><li>What are the long-run rates at intermittent sites?</li><li>Do other anchors, banks, ranks, temperatures and histories behave the same way?</li></ul>
+<p>The leading working model is <strong>a weak multi-row discharge direction plus locally thin margins</strong>: resetting many charged cells can leave an offset, and particular sites need less of that offset to cross the wrong decision. It fits the reset limitation, the treatment results and the site specificity. It still does not locate one physical node.</p>
+<div class="tags"><span>shared pull-down / array ground</span><span>cell plate</span><span>bitline coupling</span><span>local sense-amplifier offset</span><span>a combination</span></div>
+<p>The experiments constrain <em>when</em> the fault happens and <em>which rows</em> a successful treatment touches. They cannot yet separate those candidates or rule out their combination.</p>
+<ul><li>Which subset of the ten restored rows is necessary?</li><li>Which treatments work at the sparse densities of real model payloads?</li><li>What are the long-run rates at intermittent sites?</li><li>Do other anchors, banks, ranks, temperatures and histories behave the same way?</li><li><strong>The mirror case is untested:</strong> a previous 1 followed by W=1,x=0 occurs zero times in this census. Its only direct test also flipped neighbouring bits, so it is not a clean control.</li></ul>
 </section>
 
 <section id="anchor">
 <h2><span class="n">07 · the open case</span>Anchor 1540: compatible, not diagnosed</h2>
-<p>One census error at anchor 1540 belongs to the dominant history class. In the failed layer-2 fixture, <strong>321 bit positions at plane 5</strong> and <strong>323 at plane 6</strong> permit the same resolved-one → near-tie-zero pattern. Either arithmetic candidate reproduces the failed output payload. The negative-weight mirror slots have no matching history candidates.</p>
+<p>One census error at anchor 1540 belongs to the dominant history class. In the failed layer-2 fixture, <strong>245 bit positions at plane 5</strong> and <strong>295 at plane 6</strong> permit the same resolved-one → near-tie-zero pattern, using the actual predecessor plane and requiring current W=0,x=1. Either arithmetic candidate reproduces the failed output payload. The negative-weight mirror slots have no matching history candidates.</p>
+<p><strong>The columns differ.</strong> The census error is at physical byte 245; the failing tile’s lane 10 uses physical bytes 3248–5239. Thus anchor 1540 has more than one weak column, and the census error does not identify the layer-2 vote.</p>
 <p>That narrows the investigation. It does not identify a failing bit or prove the mechanism: no preserved failing run contains mismatching raw votes for that tile. A useful next experiment must capture the failing vote and compare compact48 with restoring all ten rows under the adversarial pattern, with refresh controlled.</p>
 <div class="note open"><b>The one-sentence version</b>The trigger and useful treatments are measured; the physical residue is not located; compact48 contains rather than cures; anchor 1540 remains an active investigation.</div>
 </section>

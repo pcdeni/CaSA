@@ -56,6 +56,14 @@
     "tile532_baseline_failures": 291,
     "tile532_compact48_failures": 9,
     "runs_per_arm": 800,
+    "tile532_baseline_error_events": 312,
+    "tile532_baseline_slot1_priming_events": 257,
+    "tile532_compact48_slot1_priming_events": 9,
+    "tile532_baseline_post1_history_events_at_bit5868": 52,
+    "tile532_compact48_post1_history_events_at_bit5868": 0,
+    "tile532_interpretation": "The 291->9 endpoint mixes priming and post-1 history classes; all nine remaining events are priming-related",
+    "tile532_class_source": "evidence/history_bias_2026_12_18/tile532_classes.json",
+    "tile532_class_source_sha256": "36ed640c4ecf688d71737fb7f92ea5e5dfccf59b4f2b69ec77704afb3c1458eb",
     "residual_failures_remain": true,
     "quiet_census_tiles_passed": 864,
     "quiet_census_replications": 2,
@@ -67,20 +75,42 @@
     "quiet_census_source": "evidence/resident_bank_pairs_2026_12_08/zero_role_legal_deployed_quiet_v2/receipt.json",
     "quiet_census_source_sha256": "de7f6b0e932171fd9c21b03f159f5550d1c239afb619d5f5fb260a33c68d26a8"
   },
+  "site_specificity": {
+    "dominant_class_error_sites": 42,
+    "opportunities_at_sites": 1217,
+    "errors_at_sites": 113,
+    "same_columns_other_35_anchor_opportunities": 42557,
+    "same_columns_other_35_anchor_errors": 0,
+    "no_history_opportunities_at_all_43_error_sites": 2200,
+    "no_history_errors": 0,
+    "mirror_prev11_current10_opportunities": 0,
+    "mirror_verdict": "UNTESTED_NOT_ABSENT",
+    "uniform_campaign_population": "different spatial/error population; not a production-site qualification or standalone fix verdict",
+    "source": "evidence/history_bias_2026_12_18/site_evidence.json",
+    "source_sha256": "0a238fdfa057120b4353f8394bee93bd8e2ea6a998a320b661954a455fbb3bde"
+  },
   "anchor1540": {
     "census_slot": 9,
     "census_bit": 1966,
+    "census_physical_byte": 245,
     "census_class": "resolved-one -> near-tie-zero",
     "layer2_fixture_status": "HISTORY_SIGNATURE_COMPATIBLE_NOT_IDENTIFIED",
     "plane5_positive_slot": 5,
-    "plane5_compatible_positions": 321,
+    "plane5_predecessor_slot": 3,
+    "plane5_predecessor_plane": 4,
+    "plane5_compatible_positions": 245,
     "plane6_positive_slot": 9,
-    "plane6_compatible_positions": 323,
+    "plane6_predecessor_slot": 7,
+    "plane6_predecessor_plane": 5,
+    "plane6_compatible_positions": 295,
     "negative_mirror_slots": [7, 11],
     "negative_mirror_compatible_positions": 0,
+    "layer2_lane10_physical_byte_min": 3248,
+    "layer2_lane10_physical_byte_max": 5239,
+    "census_error_is_on_layer2_candidate_column": false,
     "raw_failing_vote_capture": false,
-    "source": "evidence/history_bias_2026_12_18/layer2_fixture.json",
-    "source_sha256": "73f140bb91e4e4f7aa8e159656ec61df89062860066b70457c1ae5367c38b026"
+    "source": "evidence/history_bias_2026_12_18/layer2_fixture_corrected.json",
+    "source_sha256": "882da8a421cdfcbbe00ef1fc05f5277c256f7816bfb0ca20582e87654dea28fa"
   },
   "open_mechanism": [
     "cells",
@@ -91,5 +121,5 @@
     "a combination"
   ],
   "working_model_source": "evidence/resident_bank_pairs_2026_12_06/working_model.json",
-  "working_model_sha256": "a88ba895fb836b71a92fa7f41b667f945f09061fed007479399dbc6923ec0a4c"
+  "working_model_sha256": "c5b6867418f9c0474c4e426393718258e798d674ffd4530ed42ff6db96b66b99"
 }
