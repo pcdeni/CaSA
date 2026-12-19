@@ -75,6 +75,10 @@ def main():
     assert data["compact48"]["tile532_compact48_slot1_priming_events"] == 9
     assert data["compact48"]["tile532_baseline_post1_history_events_at_bit5868"] == 52
     assert data["compact48"]["tile532_compact48_post1_history_events_at_bit5868"] == 0
+    assert data["priming_vote"]["tile532_baseline_slot1_priming_events"] == 257
+    assert data["priming_vote"]["tile532_compact48_slot1_priming_events"] == 9
+    assert data["priming_vote"]["single_vote_compatible_plus16_plane4"] == 10
+    assert data["priming_vote"]["causation"].startswith("UNMEASURED")
     assert data["site_specificity"]["dominant_class_error_sites"] == 42
     assert data["site_specificity"]["same_columns_other_35_anchor_errors"] == 0
     assert data["site_specificity"]["mirror_prev11_current10_opportunities"] == 0
@@ -85,7 +89,8 @@ def main():
     assert not data["anchor1540"]["raw_failing_vote_capture"]
     for needle in ("113 / 117", "59,486,767", "291 failing runs in 800 untreated runs",
                    "all nine remaining compact48 events", "245 bit positions at plane 5", "295 at plane 6",
-                   "42 bank/anchor/column sites", "The mirror case is untested", "Containment is not qualification"):
+                   "42 bank/anchor/column sites", "The mirror case is untested", "Containment is not qualification",
+                   "discarded bank-3 priming vote", "not proof of priming causation"):
         if needle not in text:
             raise AssertionError(f"page is missing scoped claim: {needle}")
     if args.evidence_root:
@@ -109,8 +114,8 @@ def main():
                 for value in node:
                     walk(value)
         walk(data)
-        if checked != 11:
-            raise AssertionError(f"expected 11 source hashes, checked {checked}")
+        if checked != 12:
+            raise AssertionError(f"expected 12 source hashes, checked {checked}")
     with tempfile.TemporaryDirectory(prefix="vote_history_validate_") as tmp:
         script = Path(tmp) / "inline.js"
         script.write_text("".join(page.scripts))
@@ -119,7 +124,7 @@ def main():
         env["VOTE_HISTORY_HTML"] = str(HTML)
         subprocess.run(["node", str(ROOT / "tools/validate_vote_history.js")], check=True, env=env)
     print(f"vote-history: PASS ids={len(page.ids)} links={len(page.links)} "
-          f"manifest=consistent interactive=PASS evidence_hashes={'11' if args.evidence_root else 'not requested'}")
+          f"manifest=consistent interactive=PASS evidence_hashes={'12' if args.evidence_root else 'not requested'}")
 
 
 if __name__ == "__main__":

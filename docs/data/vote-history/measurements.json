@@ -87,7 +87,7 @@
     "mirror_verdict": "UNTESTED_NOT_ABSENT",
     "uniform_campaign_population": "different spatial/error population; not a production-site qualification or standalone fix verdict",
     "source": "evidence/history_bias_2026_12_18/site_evidence.json",
-    "source_sha256": "0a238fdfa057120b4353f8394bee93bd8e2ea6a998a320b661954a455fbb3bde"
+    "source_sha256": "6572e58f2c4f7c2fda57cdb4b2329a47b7b26283966e3c8b59f0c955225b1ecf"
   },
   "anchor1540": {
     "census_slot": 9,
@@ -111,6 +111,16 @@
     "raw_failing_vote_capture": false,
     "source": "evidence/history_bias_2026_12_18/layer2_fixture_corrected.json",
     "source_sha256": "882da8a421cdfcbbe00ef1fc05f5277c256f7816bfb0ca20582e87654dea28fa"
+  },
+  "priming_vote": {
+    "schedule": "Discarded bank-3 priming vote precedes compact48 and the first counted positive plane-4 vote",
+    "tile532_baseline_slot1_priming_events": 257,
+    "tile532_compact48_slot1_priming_events": 9,
+    "direct_down_records": 11,
+    "single_vote_compatible_plus16_plane4": 10,
+    "causation": "UNMEASURED; arithmetic compatibility does not identify the vote or priming propagation",
+    "source": "evidence/history_bias_2026_12_18/priming_vote_analysis.json",
+    "source_sha256": "5f0b9a40446c8d4251a0ae1635be41412070bee2122a34e168cb4344f587f413"
   },
   "open_mechanism": [
     "cells",

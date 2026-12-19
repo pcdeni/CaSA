@@ -90,6 +90,8 @@ The central rule is narrow: **the trigger and treatments are measured; the physi
 | The layer-2 lane-10 bytes are 3248–5239, so byte 245 is not on the failing candidate column. The census error does not identify that vote | [fixture] physical column mapping; [sites] |
 | Compatibility does not identify a failing bit or mechanism; no preserved failing run has mismatching raw votes for that tile | [fixture] `limits`; full-token arithmetic receipt |
 | A discriminating experiment needs failing raw-vote capture, compact48 versus ten-row treatment under adversarial stimulus, and refresh controls | [editorial] derived from the open evidence gaps, not a completed result |
+| The discarded bank-3 priming vote precedes compact48 and the first counted positive plane-4 vote; the slot-1 priming class is separate from the post-1 history class. Ten of 11 direct projected-down failures are arithmetically compatible with +16 in plane 4, which does not prove priming causation | `evidence/history_bias_2026_12_18/priming_vote_analysis.json`; `dense_emit.cpp:374-390`; `tile532_classes.json`; `down_arithmetic_receipt.json` |
+| A priming-specific experiment must read back the discarded vote and test restoration before priming; it must not be substituted for the post-1 history experiment | [editorial] derived from `priming_vote_analysis.json`, not a completed result |
 
 ## Scope discipline
 
